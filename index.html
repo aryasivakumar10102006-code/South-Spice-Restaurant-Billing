@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>South Spice Restaurant Billing</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <h1>South Spice</h1>
+        <p>Simple Restaurant Billing</p>
+      </div> 
+      <nav class="top-nav">
+        <button class="nav-btn active" data-target="section-menu">Menu &amp; Billing</button>
+        <button class="nav-btn" data-target="section-reports">Reports</button>
+        <button class="nav-btn" data-target="section-manage">Manage Menu</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <!-- Menu & Billing Section -->
+      <section id="section-menu" class="section visible">
+        <div class="menu-and-cart">
+          <div class="menu-panel">
+            <h2>Menu</h2>
+            <div id="menu-grid" class="menu-grid">
+              <!-- Menu items rendered by JS -->
+            </div>
+          </div>
+
+          <aside class="cart-panel">
+            <h2>Cart</h2>
+            <div id="cart-empty" class="cart-empty">No items in cart.</div>
+            <table id="cart-table" class="cart-table hidden">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="cart-body"></tbody>
+              <tfoot>
+                <tr class="grand-total-row">
+                  <td colspan="3" class="label">Total</td>
+                  <td id="cart-total">₹0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <div class="cart-actions">
+              <button id="btn-pay-now" class="btn primary" disabled>Pay Now</button>
+              <button id="btn-print-bill" class="btn" disabled>Print Bill</button>
+              <button id="btn-clear-cart" class="btn danger" disabled>Clear Cart</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Reports Section -->
+      <section id="section-reports" class="section">
+        <h2>Monthly Sales Report</h2>
+        <div class="report-filters">
+          <label for="report-month">Select month</label>
+          <input type="month" id="report-month" />
+        </div>
+
+        <div class="report-summary" id="report-summary">
+          <!-- Summary cards rendered by JS -->
+        </div>
+
+        <div class="report-table-wrapper">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Bill ID</th>
+                <th>Date &amp; Time</th>
+                <th>Items</th>
+                <th>Total (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="report-body">
+              <!-- Orders rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Manage Menu Section -->
+      <section id="section-manage" class="section">
+        <h2>Manage Menu</h2>
+
+        <div class="manage-layout">
+          <div class="manage-list">
+            <h3>Current Items</h3>
+            <table class="manage-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Price (₹)</th>
+                  <th>Available</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="manage-body">
+                <!-- Menu rows rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="manage-form">
+            <h3 id="manage-form-title">Add New Item</h3>
+            <form id="menu-form">
+              <input type="hidden" id="menu-id" />
+              <div class="form-field">
+                <label for="menu-name">Name</label>
+                <input type="text" id="menu-name" required />
+              </div>
+              <div class="form-field">
+                <label for="menu-price">Price (₹)</label>
+                <input type="number" id="menu-price" min="1" step="1" required />
+              </div>
+              <div class="form-field">
+                <label for="menu-image">Image path (img/...)</label>
+                <input type="text" id="menu-image" placeholder="img/idly.jpg" />
+              </div>
+              <div class="form-field checkbox">
+                <label>
+                  <input type="checkbox" id="menu-available" checked />
+                  Available
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn primary" id="menu-save-btn">Add Item</button>
+                <button type="button" class="btn" id="menu-cancel-edit" hidden>Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- QR Pay Modal -->
+    <div id="qr-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <button class="modal-close" data-close-modal>&times;</button>
+        <h2>Scan to Pay</h2>
+        <p class="modal-amount">Amount: <span id="qr-amount">₹0.00</span></p>
+        <div class="qr-wrapper">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Demo%20UPI%20Payment" alt="Payment QR code" />
+        </div>
+        <p class="modal-note">Use any UPI / QR app to simulate the payment.</p>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+

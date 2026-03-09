@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - South Spice</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+
+.auth-wrapper{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#fff8f0;
+}
+
+.auth-card{
+width:380px;
+background:white;
+padding:2rem;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.auth-title{
+text-align:center;
+margin-bottom:1.5rem;
+color:#d35400;
+}
+
+.auth-form{
+display:flex;
+flex-direction:column;
+gap:1rem;
+}
+
+.auth-form input{
+padding:0.6rem;
+border-radius:6px;
+border:1px solid #e0c9b3;
+font-size:0.9rem;
+}
+
+.auth-footer{
+text-align:center;
+font-size:0.85rem;
+margin-top:1rem;
+}
+
+.auth-footer a{
+color:#d35400;
+font-weight:600;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+
+<div class="auth-card">
+
+<h2 class="auth-title">South Spice Login</h2>
+
+<form class="auth-form" id="loginForm">
+
+<input type="email" placeholder="Email" required>
+
+<input type="password" placeholder="Password" required>
+
+<button class="btn primary" type="submit">Login</button>
+
+</form>
+
+<div class="auth-footer">
+Don't have an account?
+<a href="signup.html">Sign Up</a>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit",(e)=>{
+e.preventDefault()
+
+const email=e.target[0].value
+const password=e.target[1].value
+
+const user=JSON.parse(localStorage.getItem("restaurant_user"))
+
+if(!user || user.email!==email || user.password!==password){
+alert("Invalid login")
+return
+}
+
+window.location.href="index.html"
+
+})
+
+</script>
+
+</body>
+</html>
